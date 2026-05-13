@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeonBoard</title>
+<link rel="stylesheet" href="/styles/main.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<video id="camera-feed" autoplay playsinline muted></video>
+<canvas id="overlay-canvas"></canvas>
+<canvas id="scene-canvas"></canvas>
+<div id="hud">
+  <div id="left-chip" class="hud-pill">LEFT IDLE</div>
+  <div id="right-chip" class="hud-pill alt">RIGHT IDLE</div>
+  <div id="fps" class="hud-pill dim">FPS 0</div>
+  <div id="ws-status" class="hud-pill dim">WS DISCONNECTED</div>
+</div>
+<div id="debug-overlay">
+  <div class="heading">DEBUG &middot; F1</div>
+  <div class="row"><span class="label">Tracker fps</span><span class="value" id="dbg-tracker-fps">0</span></div>
+  <div class="row"><span class="label">Renderer fps</span><span class="value" id="dbg-renderer-fps">0</span></div>
+  <div class="row"><span class="label">Video native fps</span><span class="value" id="dbg-video-fps">0</span></div>
+  <div class="row"><span class="label">WS connected</span><span class="value" id="dbg-ws-conn">false</span></div>
+  <div class="row"><span class="label">WS msg/sec</span><span class="value" id="dbg-ws-rate">0</span></div>
+  <div class="row"><span class="label">Last WS event</span><span class="value" id="dbg-ws-last">-</span></div>
+  <div class="row"><span class="label">Zoom events</span><span class="value" id="dbg-zoom-events">0</span></div>
+  <div class="row"><span class="label">Current scale</span><span class="value" id="dbg-current-scale">1.00</span></div>
+  <div class="row"><span class="label">Rotation events</span><span class="value" id="dbg-rot-events">0</span></div>
+  <div class="row"><span class="label">Last yaw deg</span><span class="value" id="dbg-rot-yaw">0.0</span></div>
+  <div class="row"><span class="label">Stroke points</span><span class="value" id="dbg-stroke-points">0</span></div>
+  <div class="row"><span class="label">Last stroke latency ms</span><span class="value" id="dbg-stroke-latency">0.0</span></div>
+  <div class="row"><span class="label">Shapes recognized</span><span class="value" id="dbg-shapes">0</span></div>
+  <div class="row"><span class="label">Last shape</span><span class="value" id="dbg-last-shape">-</span></div>
+  <div class="row"><span class="label">Recognition avg ms</span><span class="value" id="dbg-recog-ms">0</span></div>
+</div>
+<div id="welcome-overlay" class="visible">
+  <div class="welcome-card">
+    <div class="welcome-title">NEONBOARD</div>
+    <div class="welcome-body" id="welcome-message">Requesting camera access...</div>
+  </div>
+</div>
+<div id="brand">NEON&middot;BOARD</div>
+<script type="module" src="/scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+*.manifest
+*.spec
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# uv
+.uv-cache/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+.tox/
+nosetests.xml
+
+# Type checkers and linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+.project
+.pydevproject
+.settings/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Logs and runtime artifacts
+logs/
+*.log
+*.log.*
+
+# Databases (local dev)
+data.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Environment files (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.pem
+*.key
+
+# ML model weights (downloaded on first run)
+models/*.task
+models/*.tflite
+models/*.onnx
+models/*.bin
+models/*.safetensors
+
+# Generated assets (AI-produced meshes, future Phase 3)
+assets/generated/
+assets/cache/
+*.glb
+*.gltf
+!frontend/assets/static/*.glb
+
+# Frontend (no bundler, but just in case)
+node_modules/
+.npm/
+.yarn/
+yarn-error.log
+npm-debug.log*
+.pnpm-debug.log*
+dist/
+.parcel-cache/
+.cache/
+
+# Pywebview / WebView2 runtime
+EBWebView/
+WebView2Cache/
